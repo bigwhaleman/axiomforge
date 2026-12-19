@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="数理经纬 · AxiomForge — 融合八大数学支柱星图、数学史脉、跨学科社会案例、艾宾浩斯推演道场与本平台流式 AI 科研台的深度数理工作室。" />
+  <title>数理经纬 · AxiomForge — 数学思想、推演与 AI 科研工作室</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141416'/%3E%3Cpolygon points='16,5 25.5,10.5 25.5,21.5 16,27 6.5,21.5 6.5,10.5' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linejoin='round'/%3E%3Cline x1='16' y1='5' x2='16' y2='27' stroke='%23818CF8' stroke-width='1.6' stroke-opacity='0.85'/%3E%3Cline x1='6.5' y1='10.5' x2='25.5' y2='21.5' stroke='%23818CF8' stroke-width='1.6' stroke-opacity='0.85'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+
+  <!-- Inline anti-flicker theme initialization (default: light / Warm Paper Editorial) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('axiomforge_theme_v1');
+        var theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/modules.css" />
+  <link rel="stylesheet" href="./css/fp-core.css" />
+  <link rel="stylesheet" href="./css/radio-player.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- ==================== 56PX SINGLE-ROW TOPBAR ==================== -->
+    <header class="topbar" role="banner">
+      <button type="button" class="topbar-brand" data-action="goto-lobby" aria-label="返回数理经纬总览大厅">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2.5 21 7.7 21 16.3 12 21.5 3 16.3 3 7.7 12 2.5"></polygon>
+            <line x1="12" y1="2.5" x2="12" y2="21.5" opacity="0.65"></line>
+            <line x1="3" y1="7.7" x2="21" y2="16.3" opacity="0.65"></line>
+            <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">数理经纬</span>
+          <span class="brand-en">AxiomForge</span>
+        </span>
+      </button>
+
+      <nav class="nav-tabs" aria-label="主导航">
+        <button type="button" class="nav-btn active" data-view="lobby">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span>总览大厅</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="curriculum">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="5" r="2.5"></circle>
+            <circle cx="5" cy="18" r="2.5"></circle>
+            <circle cx="19" cy="18" r="2.5"></circle>
+            <line x1="10.7" y1="7.2" x2="6.3" y2="15.8"></line>
+            <line x1="13.3" y1="7.2" x2="17.7" y2="15.8"></line>
+            <line x1="7.5" y1="18" x2="16.5" y2="18"></line>
+          </svg>
+          <span>知识体系</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="history">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="3 17 9 11 13 15 21 7"></polyline>
+            <polyline points="16 7 21 7 21 12"></polyline>
+          </svg>
+          <span>数学史脉</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="cases">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18h6"></path>
+            <path d="M10 22h4"></path>
+            <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path>
+          </svg>
+          <span>案例启迪</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="dojo">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.5 17.5L3 6V3h3l11.5 11.5"></path>
+            <path d="M13 19l6-6"></path>
+            <path d="M16 16l4 4"></path>
+            <path d="M19 21l2-2"></path>
+          </svg>
+          <span>推演道场</span>
+          <span id="nav-dojo-badge" class="nav-badge" hidden>0</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="research">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 2v7.31"></path>
+            <path d="M14 2v7.31"></path>
+            <path d="M8.5 2h7"></path>
+            <path d="M6 19.5A2.5 2.5 0 0 0 8.5 22h7a2.5 2.5 0 0 0 2.5-2.5c0-.66-.26-1.3-.73-1.77L14 14.45V9.31h-4v5.14l-3.27 3.28c-.47.47-.73 1.11-.73 1.77z"></path>
+          </svg>
+          <span>AI 科研台</span>
+          <span id="nav-ai-dot" class="nav-ai-dot" title="AI 通道状态"></span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div id="study-mode-slot" class="af-mode-slot"></div>
+
+        <button type="button" id="btn-theme-toggle" class="topbar-tool-btn topbar-icon-btn" title="切换明 / 暗工作室主题" aria-label="切换明暗主题">
+          <span class="theme-icon-moon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span class="theme-icon-sun" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+        </button>
+
+        <button type="button" id="btn-open-radio" class="topbar-tool-btn" title="打开经纬电台 · 数理随身听（40 讲闭眼听 / 锁屏连播）" aria-label="打开经纬电台数理随身听">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+          </svg>
+          <span class="btn-label-hide-sm">随身听</span>
+          <span class="qf-radio-live-dot" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" id="btn-open-formulas" class="topbar-tool-btn" title="打开全站 48 专题公式速查与进度抽屉">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span class="btn-label-hide-sm">公式速查</span>
+        </button>
+
+        <button type="button" id="btn-open-account" class="topbar-tool-btn" title="管理从简平台账号与 AI 模型接口">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span id="account-btn-label">账号 / 模型</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== VIEW 1: LOBBY ==================== -->
+    <main id="view-lobby" class="view active">
+      <section class="af-hero" aria-label="工作室核心导览">
+        <div class="af-hero-left">
+          <div class="af-eyebrow">AXIOMFORGE V4.1 · 第一性原理数理经纬工作室</div>
+          <h1 class="af-display-title">
+            以公理织经纬，<br />
+            <span class="af-title-accent">将数学淬炼为科研直觉</span>
+          </h1>
+          <p class="af-hero-lead">
+            打通八大数学学科体系、48 专题公理剥离与反例深剖、三千年抽象跃迁史脉、二十大跨学科科研范式、POE 反事实仿真与 288 题第一性原理推演道场，并原生接入苏格拉底防剧透 AI 科研工作台与 40 讲经纬电台数理随身听。
+          </p>
+
+          <div class="af-hero-actions">
+            <button type="button" class="af-btn af-btn-primary af-btn-lg" data-action="goto-curriculum">
+              <span>探索 48 专题星图</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="af-btn af-btn-secondary af-btn-lg" data-action="goto-research">
+              <span>打开 AI 科研台</span>
+            </button>
+            <button type="button" id="btn-hero-radio" class="af-btn af-btn-secondary af-btn-lg qf-hero-radio-btn" data-action="open-radio">
+              <span>🎧 经纬电台 · 闭眼听数理（40 讲）</span>
+            </button>
+          </div>
+
+          <div class="af-hero-traits">
+            <span class="af-trait-chip"><span class="af-trait-dot"></span>8 大支柱 · 48 专题公理/反例深剖</span>
+            <span class="af-trait-chip"><span class="af-trait-dot"></span>48 组 POE 反事实仿真 · 288 推演题</span>
+            <span class="af-trait-chip"><span class="af-trait-dot"></span>6 维能力雷达 · 苏格拉底教练</span>
+          </div>
+        </div>
+
+        <div class="af-hero-right">
+          <div id="hero-sandbox-host" aria-label="3秒直觉互动数学沙盒"></div>
+        </div>
+      </section>
+
+      <!-- Stripe 4-Column Hairline KPI Bar -->
+      <section class="af-kpi-strip" aria-label="学习与科研进度概览">
+        <div class="af-kpi-item af-kpi-accent">
+          <div class="af-kpi-label"><span>已掌握核心专题</span><span class="af-badge af-badge-mono">8 支柱</span></div>
+          <div class="af-kpi-value">
+            <span id="kpi-mastered-topics">0</span><span class="af-kpi-denom">/ 48</span>
+          </div>
+          <div class="af-kpi-sub">覆盖启蒙筑基至科研前沿 4 阶梯度 · 4 条路线</div>
+        </div>
+
+        <div class="af-kpi-item af-kpi-crimson">
+          <div class="af-kpi-label"><span>错题熔炉待清零</span><span class="af-badge af-badge-mono">288 题库</span></div>
+          <div class="af-kpi-value">
+            <span id="kpi-mistakes-count">0</span><span class="af-kpi-denom">题</span>
+          </div>
+          <div class="af-kpi-sub">原地无压重做清零 · 靶向攻克盲区</div>
+        </div>
+
+        <div class="af-kpi-item af-kpi-emerald">
+          <div class="af-kpi-label"><span>云端科研笔记</span><span class="af-badge af-badge-mono">SQLite</span></div>
+          <div class="af-kpi-value">
+            <span id="kpi-notes-count">0</span><span class="af-kpi-denom">篇</span>
+          </div>
+          <div class="af-kpi-sub">流式公式推导一键沉淀与 Markdown 导出</div>
+        </div>
+
+        <div class="af-kpi-item af-kpi-amber">
+          <div class="af-kpi-label"><span>今日待巩固复习</span><span class="af-badge af-badge-mono">SM-2</span></div>
+          <div class="af-kpi-value">
+            <span id="kpi-due-count">0</span><span class="af-kpi-denom">专题</span>
+          </div>
+          <div class="af-kpi-sub">艾宾浩斯遗忘曲线自适应调度提醒</div>
+        </div>
+      </section>
+
+      <!-- 6-Dim First-Principles Capability Radar -->
+      <section id="lobby-radar-host" class="af-radar-section" aria-label="六维第一性原理能力雷达" style="margin-top:20px;"></section>
+
+      <!-- AxiomForge Radio Quick Entry Banner -->
+      <section id="lobby-radio-banner" class="qf-his-radio-banner" aria-label="经纬电台数理随身听快捷入口" style="margin-top:20px;">
+        <div class="qf-his-radio-left">
+          <span class="qf-his-radio-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+            </svg>
+          </span>
+          <div style="min-width:0;">
+            <h2 class="qf-his-radio-title">
+              <span>经纬电台 · 闭眼听数理</span>
+              <span class="af-badge af-badge-mono">24 数学史脉 + 16 核心专题</span>
+            </h2>
+            <p class="qf-his-radio-sub" id="lobby-radio-banner-sub">
+              0 公式纯口语播客 · 通勤散步闭眼听懂三千年数学思想跃迁，支持切页不断播、锁屏播控与断点续播
+            </p>
+          </div>
+        </div>
+        <div class="qf-his-radio-actions">
+          <button type="button" id="btn-lobby-radio-play" class="af-btn af-btn-primary af-btn-sm" data-action="play-radio-all">
+            ▶ 一键连播（40 讲）
+          </button>
+          <button type="button" class="af-btn af-btn-secondary af-btn-sm" data-action="open-radio">
+            打开电台目录
+          </button>
+        </div>
+      </section>
+
+      <!-- 4-Dimension Core Closed-Loop Cards -->
+      <section class="af-loop-section" aria-label="四维数理闭环">
+        <div class="af-loop-head">
+          <div>
+            <h2>四维数理研习闭环</h2>
+            <p>从公理骨架、历史演化、工程启迪到推演内化与 AI 科研共创，每个节点均可一键跨页联动。</p>
+          </div>
+        </div>
+
+        <div class="af-loop-grid">
+          <article class="af-loop-card">
+            <div>
+              <span class="af-loop-num">01 · CURRICULUM</span>
+              <h3>知识体系与星图</h3>
+              <p>串联逻辑数论、代数对称、分析微积、几何拓扑、动力方程、随机信息、离散博弈与最优化 8 大支柱，配备 4 条系统学习路线，直观洞察先修与后继脉络。</p>
+              <div class="af-loop-meta">
+                <span class="af-loop-tag">48 专题</span>
+                <span class="af-loop-tag">4 条学习路线</span>
+                <span class="af-loop-tag">48 组交互仿真</span>
+              </div>
+            </div>
+            <div class="af-loop-actions">
+              <button type="button" class="af-btn af-btn-secondary af-btn-sm" data-action="goto-curriculum">进入知识体系 →</button>
+            </div>
+          </article>
+
+          <article class="af-loop-card">
+            <div>
+              <span class="af-loop-num">02 · CHRONICLE</span>
+              <h3>数学史脉与滞后引爆</h3>
+              <p>沿历史年代与抽象层级双轴回望 24 座思想丰碑：看当年痛点如何催生公理破局，并在数十年后引爆现代科技革命。</p>
+              <div class="af-loop-meta">
+                <span class="af-loop-tag">6 大纪元</span>
+                <span class="af-loop-tag">24 里程碑</span>
+                <span class="af-loop-tag">演化轨迹图</span>
+              </div>
+            </div>
+            <div class="af-loop-actions">
+              <button type="button" class="af-btn af-btn-secondary af-btn-sm" data-action="goto-history">展开数学史脉 →</button>
+            </div>
+          </article>
+
+          <article class="af-loop-card">
+            <div>
+              <span class="af-loop-num">03 · TRANSFER</span>
+              <h3>跨学科案例启迪</h3>
+              <p>深度拆解 GPS 相对论校准、5G FFT、视觉 SLAM、图灵斑图、后量子格密码与因果政策评估等 20 项突破，配备 4 步科研迁移心法与实时交互微实验。</p>
+              <div class="af-loop-meta">
+                <span class="af-loop-tag">20 跨学科案例</span>
+                <span class="af-loop-tag">4 步迁移卡</span>
+                <span class="af-loop-tag">20 个交互仿真</span>
+              </div>
+            </div>
+            <div class="af-loop-actions">
+              <button type="button" class="af-btn af-btn-secondary af-btn-sm" data-action="goto-cases">探索案例启迪 →</button>
+            </div>
+          </article>
+
+          <article class="af-loop-card">
+            <div>
+              <span class="af-loop-num">04 · DOJO &amp; AI LAB</span>
+              <h3>推演道场与 AI 科研台</h3>
+              <p>288 题融合伪证明抓虫、公理删减、反例构造与经典推演，错题入炉并驱动 6 维能力雷达；随时携上下文或实验误差进入苏格拉底防剧透教练。</p>
+              <div class="af-loop-meta">
+                <span class="af-loop-tag">288 推演题</span>
+                <span class="af-loop-tag">6 维雷达 + SRS</span>
+                <span class="af-loop-tag">5 模式 AI</span>
+              </div>
+            </div>
+            <div class="af-loop-actions">
+              <button type="button" class="af-btn af-btn-secondary af-btn-sm" data-action="goto-dojo">推演道场</button>
+              <button type="button" class="af-btn af-btn-primary af-btn-sm" data-action="goto-research">AI 科研台 →</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="af-footer">
+        <div class="af-footer-brand">
+          <span>数理经纬 · AxiomForge V4.1</span>
+          <span>·</span>
+          <span>第一性原理学习引擎 · 经纬电台随身听 · 离线 KaTeX · 云端双轨同步</span>
+        </div>
+        <div>
+          由 <a class="af-footer-link" href="https://claudeai.chat/?ref=axiomforge&from=footer" target="_blank" rel="noopener noreferrer">从简 AI 科研生态</a> 提供模型接口与统一身份支持
+        </div>
+      </footer>
+    </main>
+
+    <!-- ==================== VIEW 2..6 CONTAINERS ==================== -->
+    <main id="view-curriculum" class="view" aria-label="数学知识体系与星图"></main>
+    <main id="view-history" class="view" aria-label="数学史脉与演化轨迹"></main>
+    <main id="view-cases" class="view" aria-label="社会进步与科研启发案例"></main>
+    <main id="view-dojo" class="view" aria-label="数学推演道场与错题熔炉"></main>
+    <main id="view-research" class="view" aria-label="AI 科研深化工作台"></main>
+
+    <!-- ==================== SLIDE-OUT RIGHT DRAWERS ==================== -->
+    <div id="drawer-backdrop" class="af-drawer-backdrop" aria-hidden="true"></div>
+
+    <aside id="drawer-formulas" class="af-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawer-formulas-title">
+      <div class="af-drawer-header">
+        <div>
+          <h2 id="drawer-formulas-title" class="af-drawer-title">核心公式速查与进度</h2>
+          <p class="af-drawer-sub">实时检索 48 个核心专题主方程，点击直达专题精讲</p>
+        </div>
+        <button type="button" class="af-drawer-close" data-close-drawer aria-label="关闭公式速查抽屉">×</button>
+      </div>
+      <div class="af-drawer-body">
+        <div id="drawer-progress-summary"></div>
+        <div id="drawer-radar-summary"></div>
+        <div class="af-search-wrap" style="max-width:none;">
+          <span class="af-search-icon" aria-hidden="true">⌕</span>
+          <input id="formula-search-input" class="af-input" type="search" placeholder="检索专题名、代号、支柱或公式关键字..." autocomplete="off" />
+        </div>
+        <div id="formula-list-host" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </aside>
+
+    <aside id="drawer-account" class="af-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawer-account-title">
+      <div class="af-drawer-header">
+        <div>
+          <h2 id="drawer-account-title" class="af-drawer-title">平台账号与 AI 模型接口</h2>
+          <p class="af-drawer-sub">从简统一账号免配置直连，亦支持自定义 OpenAI 兼容接口</p>
+        </div>
+        <button type="button" class="af-drawer-close" data-close-drawer aria-label="关闭账号与模型抽屉">×</button>
+      </div>
+      <div class="af-drawer-body">
+        <div id="account-drawer-body"></div>
+      </div>
+    </aside>
+
+    <aside id="drawer-radio" class="af-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawer-radio-title">
+      <div class="af-drawer-header">
+        <div>
+          <h2 id="drawer-radio-title" class="af-drawer-title">经纬电台 · 数理随身听</h2>
+          <p class="af-drawer-sub">闭眼听数理 · 支持锁屏播控、蓝牙耳机切讲与自动断点续播</p>
+        </div>
+        <button type="button" class="af-drawer-close" data-close-drawer aria-label="关闭数理随身听抽屉">×</button>
+      </div>
+      <div class="af-drawer-body">
+        <div id="radio-drawer-body" style="display:flex;flex-direction:column;gap:14px;"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Persistent Bottom Radio Mini Player Bar Host -->
+  <div id="qf-radio-bar-host"></div>
+
+  <!-- Global Toast Container -->
+  <div id="toast-container" class="af-toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- KaTeX (local self-hosted) + Main ESM Application Entry -->
+  <script src="./vendor/katex/katex.min.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
